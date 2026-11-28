@@ -34,7 +34,7 @@ def build_adjacency(verticesNum, edges, isDirected):
         if u == v:
             continue
         adj.add((u - 1, v - 1))
-        if isDirected:
+        if not isDirected:
             adj.add((v - 1, u - 1))
 
     return adj
@@ -49,7 +49,7 @@ def encode(variables, clauses):
     k = len(variables)
     for i in range(k):
         for j in range(i + 1, k):
-            clauses.append(-variables[i], -variables[j]) # At most one
+            clauses.append([-variables[i], -variables[j]]) # At most one
 
 def build_CNF(verticesNum, adj):
     clauses = []
@@ -70,14 +70,21 @@ def build_CNF(verticesNum, adj):
             vertex_vars.append(var_id)
         encode(vertex_vars, clauses)
 
+    return clauses
+
 def call_solver(cnf, vars_num, output_name, solver_name, verbosity):
     with open(output_name, "w") as file:
-        file.write(f"p cnf {str(vars_num)} {str(len(cnf))}")
+        file.write(f"p cnf {vars_num} {len(cnf)}\n")
         for clause in cnf:
-            file.write(' '.join(str(lit) for lit in clause) + '\n')
+            file.write(" ".join(str(lit) for lit in clause) + " 0\n")
 
-    return subprocess.run(['./' + solver_name, '-model', '-verb=' + str(verbosity) , output_name], stdout=subprocess.PIPE)
+    return subprocess.run([solver_name, '-model', '-verb=' + str(verbosity) , output_name], stdout=subprocess.PIPE)
 
 if __name__ == "__main__":
-    verticesNum, rawEdges = load_graph()
-    
+    verticesNum, rawEdges = load_graph("")
+    adj = build_adjacency(verticesNum, rawEdges, False)
+    clauses = build_CNF(verticesNum, adj)
+
+    output_file = "formula.cnf"
+    result = call_solver(clauses, verticesNum * verticesNum, output_file, "glucose", 1)
+    print(result.stdout)
