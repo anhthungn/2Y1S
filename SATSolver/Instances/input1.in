@@ -1,0 +1,9 @@
+c Malá splnitelná instance (5 vrcholů, 6 hran)
+c Jedna z Hamiltonovských cest: 1 -> 2 -> 3 -> 4 -> 5
+p edge 5 6
+e 1 2
+e 2 3
+e 3 4
+e 4 5
+e 2 4
+e 1 5
