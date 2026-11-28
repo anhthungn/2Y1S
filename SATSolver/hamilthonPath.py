@@ -1,3 +1,4 @@
+import subprocess
 
 def load_graph(filepath):
     """Load a graph from a file in DIMACS edge format"""
@@ -43,12 +44,12 @@ def var(pos, vertex, n):
     return pos * n + vertex + 1
 
 def encode(variables, clauses):
-    clauses.append(list(variables))
+    clauses.append(list(variables)) # At least one
     
     k = len(variables)
     for i in range(k):
         for j in range(i + 1, k):
-            clauses.append(-variables[i], -variables[j]) # nejvyse jedna
+            clauses.append(-variables[i], -variables[j]) # At most one
 
 def build_CNF(verticesNum, adj):
     clauses = []
@@ -61,7 +62,7 @@ def build_CNF(verticesNum, adj):
             pos_vars.append(var_id)
         encode(pos_vars, clauses)
 
-    # Cesta navstivi kazdy vrchol grafu a zadny nezopakuje
+    # Each vertex is visited at exactly one pos in the path
     for v in range(verticesNum):
         vertex_vars = []
         for pos in range(verticesNum):
@@ -69,5 +70,14 @@ def build_CNF(verticesNum, adj):
             vertex_vars.append(var_id)
         encode(vertex_vars, clauses)
 
+def call_solver(cnf, vars_num, output_name, solver_name, verbosity):
+    with open(output_name, "w") as file:
+        file.write(f"p cnf {str(vars_num)} {str(len(cnf))}")
+        for clause in cnf:
+            file.write(' '.join(str(lit) for lit in clause) + '\n')
+
+    return subprocess.run(['./' + solver_name, '-model', '-verb=' + str(verbosity) , output_name], stdout=subprocess.PIPE)
+
 if __name__ == "__main__":
     verticesNum, rawEdges = load_graph()
+    
