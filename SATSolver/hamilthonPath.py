@@ -1,5 +1,6 @@
 
 def load_graph(filepath):
+    """Load a graph from a file in DIMACS edge format"""
     verticesNum = None
     edgesNum = None
     edges = []
@@ -19,6 +20,8 @@ def load_graph(filepath):
                 edges.append((int(parts[1]), int(parts[2])))
 
     return verticesNum, edges
+
+
 
 if __name__ == "__main__":
     verticesNum, rawEdges = load_graph()
