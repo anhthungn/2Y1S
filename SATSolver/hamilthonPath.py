@@ -39,12 +39,26 @@ def build_adjacency(verticesNum, edges, isDirected):
     return adj
 
 def var(pos, vertex, n):
+    """Converts (path position, vertex index) to variable ID"""
     return pos * n + vertex + 1
 
 def build_CNF(verticesNum, adj):
     clauses = []
 
-    
+    # Na kazde pozici cesty lezi prave jeden vrchol
+    for pos in (verticesNum):
+        pos_vars = [] # na kazde pozizci je alespon jeden vrchol
+        for v in (verticesNum):
+            var_id = var(pos, v, verticesNum)
+            pos_vars.append(var_id)
+
+        clauses.append(list(pos_vars))
+        for i in range(len(pos_vars)):
+            for j in range(i + 1, len(pos_vars)):
+                clauses.append([-pos_vars[i], -pos_vars[j]]) # na kazde pozici je nejvyse jeden vrchol
+
+
+
 
 
 if __name__ == "__main__":
