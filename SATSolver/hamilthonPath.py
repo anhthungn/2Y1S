@@ -70,13 +70,20 @@ def build_CNF(verticesNum, adj):
             vertex_vars.append(var_id)
         encode(vertex_vars, clauses)
 
+    # Adjacent vertices in the path must be connected by an edge
+    for pos in range(verticesNum - 1):
+        for u in range(verticesNum):
+            for v in range(verticesNum):
+                if (u, v) not in adj:
+                    clauses.append([-var(pos, u, verticesNum), -var(pos + 1, v, verticesNum)])
+
     return clauses
 
 def call_solver(cnf, vars_num, output_name, solver_name, verbosity):
     with open(output_name, "w") as file:
         file.write(f"p cnf {vars_num} {len(cnf)}\n")
         for clause in cnf:
-            file.write(' '.join(str(lit) for lit in clause) + '\n')
+            file.write(' '.join(str(lit) for lit in clause) + ' 0\n')
 
     return subprocess.run([solver_name, '-model', '-verb=' + str(verbosity) , output_name], stdout=subprocess.PIPE)
 
