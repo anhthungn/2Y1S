@@ -1,6 +1,7 @@
 
 def load_graph(filepath):
     """Load a graph from a file in DIMACS edge format"""
+    
     verticesNum = None
     edgesNum = None
     edges = []
@@ -21,7 +22,22 @@ def load_graph(filepath):
 
     return verticesNum, edges
 
+def build_adjacency(verticesNum, edges, isDirected):
+    """Creates a set of directed edges between vertices"""
+    
+    if verticesNum < 1:
+        raise ValueError("Graph must have at least one vertex")
 
+    adj = set()
+    for u, v in edges:
+        if u == v:
+            continue
+        adj.add((u - 1, v - 1))
+        if isDirected:
+            adj.add((v - 1, u - 1))
+
+    return adj
 
 if __name__ == "__main__":
-    verticesNum, rawEdges = load_graph()
+    verticesNum, rawEdges = load_graph("SATSolver/Instances/input3.in")
+    adj = build_adjacency(verticesNum, rawEdges, False)
