@@ -76,9 +76,33 @@ def call_solver(cnf, vars_num, output_name, solver_name, verbosity):
     with open(output_name, "w") as file:
         file.write(f"p cnf {vars_num} {len(cnf)}\n")
         for clause in cnf:
-            file.write(" ".join(str(lit) for lit in clause) + " 0\n")
+            file.write(' '.join(str(lit) for lit in clause) + '\n')
 
     return subprocess.run([solver_name, '-model', '-verb=' + str(verbosity) , output_name], stdout=subprocess.PIPE)
+
+def parse_solution(result, verticesNum):
+    output = result.stdout.decode("utf-8")
+
+    if result.returncode == 20 in output:
+        return
+
+    model = []
+    for line in output.splitlines():
+        if line.startswith("v"):
+            parts = line.split()
+            model.extend(int(v) for v in parts[1:])
+
+    if 0 in model:
+        model.remove(0)
+
+    path = []
+    for pos in range(verticesNum):
+        for v in range(verticesNum):
+            if model[var(pos, v, verticesNum) - 1] > 0:
+                path.append(v + 1)
+                break
+
+    return path
 
 if __name__ == "__main__":
     verticesNum, rawEdges = load_graph("")
@@ -86,5 +110,12 @@ if __name__ == "__main__":
     clauses = build_CNF(verticesNum, adj)
 
     output_file = "formula.cnf"
-    result = call_solver(clauses, verticesNum * verticesNum, output_file, "glucose", 1)
-    print(result.stdout)
+    solver_path = "glucose"
+
+    result = call_solver(clauses, verticesNum * verticesNum, output_file, solver_path, 1)
+    path = parse_solution(result, verticesNum)
+
+    if path is None:
+        print("Hamiltonovská cesta neexistuje.")
+    else:
+        print("Nalezená hamiltonovská cesta:", " -> ".join(map(str, path)))
