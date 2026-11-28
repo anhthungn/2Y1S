@@ -38,6 +38,15 @@ def build_adjacency(verticesNum, edges, isDirected):
 
     return adj
 
+def var(pos, vertex, n):
+    return pos * n + vertex + 1
+
+def build_CNF(verticesNum, adj):
+    clauses = []
+
+    
+
+
 if __name__ == "__main__":
     verticesNum, rawEdges = load_graph("SATSolver/Instances/input3.in")
     adj = build_adjacency(verticesNum, rawEdges, False)
