@@ -1,0 +1,4 @@
+c Neorientovaně SAT (2 -> 1 -> 3), orientovaně (-d) UNSAT
+p edge 3 2
+e 1 2
+e 1 3
