@@ -1,4 +1,5 @@
 import subprocess
+from argparse import ArgumentParser
 
 def load_graph(filepath):
     """Load a graph from a file in DIMACS edge format"""
@@ -124,17 +125,68 @@ def print_result(result, verticesNum):
         print("Hamiltonian path:", " -> ".join(map(str, path)))
 
 if __name__ == "__main__":
-    verticesNum, rawEdges = load_graph("")
-    adj = build_adjacency(verticesNum, rawEdges, False)
-    clauses = build_CNF(verticesNum, adj)
 
-    output_file = "formula.cnf"
-    solver_path = "glucose"
+    parser = ArgumentParser()
 
-    result = call_solver(clauses, verticesNum * verticesNum, output_file, solver_path, 1)
-    path = parse_solution(result, verticesNum)
+    parser.add_argument(
+        "-i",
+        "--input",
+        default="Instances/input3.in",
+        type=str,
+        help=(
+            "The instance file"
+        )
+    )
 
-    if path is None:
-        print("Hamiltonovská cesta neexistuje.")
-    else:
-        print("Nalezená hamiltonovská cesta:", " -> ".join(map(str, path)))
+    parser.add_argument(
+        "-o",
+        "--output",
+        default="formula.cnf",
+        type=str,
+        help=(
+            "Output file for the DIMACS format (i.e. the CNF formula)"
+        )
+    )
+
+    parser.add_argument(
+        "-s",
+        "--solver",
+        default="./glucose",
+        type=str,
+        help=(
+            "The SAT solver to be used"
+        )
+    )
+
+    parser.add_argument(
+        "-v",
+        "--verb",
+        default=1,
+        type=int,
+        choices=range(0, 2),
+        help=(
+            "Verbosity of the SAT solver used"
+        )
+    )
+
+    parser.add_argument(
+        "-d",
+        "--directed",
+        action="store_true",
+        help=(
+            "Assume the input graph is directed"
+        )
+    )
+
+    args = parser.parse_args()
+
+    verticesNum, rawEdges = load_graph(args.input)
+
+    adj = build_adjacency(verticesNum, rawEdges, args.directed)
+    cnf = build_CNF(verticesNum, adj)
+    vars_num = verticesNum * verticesNum
+
+    result = call_solver(cnf, vars_num, args.output, args.solver, args.verb)
+
+    print_result(result, verticesNum)
+
