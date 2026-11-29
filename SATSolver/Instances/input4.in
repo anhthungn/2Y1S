@@ -1,0 +1,6 @@
+c UNSAT instance - hvězdicový graf (4 vrcholy, 3 hrany)
+c Středový vrchol 1 je spojen se třemi listy (2, 3, 4)
+p edge 4 3
+e 1 2
+e 1 3
+e 1 4
