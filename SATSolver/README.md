@@ -50,3 +50,20 @@ Let $E' \subseteq V \times V$ denote the set of allowed directed transitions bet
 - **Consecutive vertices in the path must be connected by an edge**
 
   $$\bigwedge_{p=0}^{n-2} \bigwedge_{(u, v) \notin E'} (\neg x_{p,u} \vee \neg x_{p+1,v})$$
+
+## User documentation
+
+Basic usage:
+
+```bash
+python3 HamiltonianPath.py [-h] [-i INPUT] [-o OUTPUT] [-s SOLVER] [-v {0,1}] [-d]
+```
+
+Command-line options:
+
+- `-h`, `--help` : Show a help message and exit.
+- `-i INPUT`, `--input INPUT` : The instance file. Default: `"Instances/input3.in"`.
+- `-o OUTPUT`, `--output OUTPUT` : Output file for the DIMACS format (i.e. the CNF formula). Default: `"formula.cnf"`.
+- `-s SOLVER`, `--solver SOLVER` : The SAT solver to be used. Default: `"./glucose"`.
+- `-v {0,1}`, `--verb {0,1}` : Verbosity of the SAT solver used. Default: `1`.
+- `-d`, `--directed` : Assume the input graph is directed.
