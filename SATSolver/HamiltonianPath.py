@@ -94,7 +94,7 @@ def parse_solution(result, verticesNum):
     """Decode the model into a Hamiltonian path (None if UNSAT)"""
     output = result.stdout.decode("utf-8")
 
-    if result.returncode == 20 in output:
+    if result.returncode == 20 or "s UNSATISFIABLE" in output:
         return
 
     # Get values from lines starting with 'v'
