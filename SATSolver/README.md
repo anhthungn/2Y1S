@@ -43,6 +43,10 @@ Let $E' \subseteq V \times V$ denote the set of allowed directed transitions bet
 
   $$\bigwedge_{v=0}^{n-1} \bigvee_{p=0}^{n-1} x_{p,v}$$
 
-- **Each vertex is visited at least once**
+- **No vertex is visited at two different positions (at-most-one)**
 
-  $$\bigwedge_{v=0}^{n-1} \bigvee_{p=0}^{n-1} x_{p,v}$$
+  $$\bigwedge_{v=0}^{n-1} \bigwedge_{0 \le p_1 < p_2 < n} (\neg x_{p_1,v} \vee \neg x_{p_2,v})$$
+
+- **Consecutive vertices in the path must be connected by an edge**
+
+  $$\bigwedge_{p=0}^{n-2} \bigwedge_{(u, v) \notin E'} (\neg x_{p,u} \vee \neg x_{p+1,v})$$
