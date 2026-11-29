@@ -67,3 +67,17 @@ Command-line options:
 - `-s SOLVER`, `--solver SOLVER` : The SAT solver to be used. Default: `"./glucose"`.
 - `-v {0,1}`, `--verb {0,1}` : Verbosity of the SAT solver used. Default: `1`.
 - `-d`, `--directed` : Assume the input graph is directed.
+
+Example commands:
+
+```bash
+# Solve the default instance as an undirected graph
+python3 hamilthonPath.py
+
+# Solve a specific instance without solver statistics
+python3 hamilthonPath.py -i Instances/input1.in -v 0
+
+# Solve an instance as a directed graph
+python3 hamilthonPath.py -i Instances/input3.in -d
+```
+
