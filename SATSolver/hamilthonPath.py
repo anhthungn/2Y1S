@@ -52,6 +52,7 @@ def encode(variables, clauses):
             clauses.append([-variables[i], -variables[j]]) # At most one
 
 def build_CNF(verticesNum, adj):
+    """Builds a CNF formula for the Hamiltonian path problem"""
     clauses = []
 
     # Exactly one vertex can occupy each pos in the path
@@ -110,6 +111,17 @@ def parse_solution(result, verticesNum):
                 break
 
     return path
+
+def print_result(result, verticesNum):
+    for line in result.stdout.decode("utf-8").splitlines():
+        print(line)
+
+    path = parse_solution(result, verticesNum)
+
+    if path is None:
+        print("Hamiltonian path does not exist.")
+    else:
+        print("Hamiltonian path:", " -> ".join(map(str, path)))
 
 if __name__ == "__main__":
     verticesNum, rawEdges = load_graph("")
