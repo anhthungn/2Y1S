@@ -32,7 +32,7 @@ def build_adjacency(verticesNum, edges, isDirected):
 
     adj = set()
     for u, v in edges:
-        if u == v:
+        if u == v:  # Ignore self-loops
             continue
         adj.add((u - 1, v - 1))
         if not isDirected:
@@ -82,6 +82,7 @@ def build_CNF(verticesNum, adj):
     return clauses
 
 def call_solver(cnf, vars_num, output_name, solver_name, verbosity):
+    """Write the CNF formula in DIMACS format and run the external SAT solver"""
     with open(output_name, "w") as file:
         file.write(f"p cnf {vars_num} {len(cnf)}\n")
         for clause in cnf:
@@ -90,11 +91,13 @@ def call_solver(cnf, vars_num, output_name, solver_name, verbosity):
     return subprocess.run([solver_name, '-model', '-verb=' + str(verbosity) , output_name], stdout=subprocess.PIPE)
 
 def parse_solution(result, verticesNum):
+    """Decode the model into a Hamiltonian path (None if UNSAT)"""
     output = result.stdout.decode("utf-8")
 
     if result.returncode == 20 in output:
         return
 
+    # Get values from lines starting with 'v'
     model = []
     for line in output.splitlines():
         if line.startswith("v"):
@@ -104,6 +107,7 @@ def parse_solution(result, verticesNum):
     if 0 in model:
         model.remove(0)
 
+    # Reconstruct the path
     path = []
     for pos in range(verticesNum):
         for v in range(verticesNum):
@@ -114,6 +118,7 @@ def parse_solution(result, verticesNum):
     return path
 
 def print_result(result, verticesNum):
+    """Print the solver output and the Hamiltonian path"""
     for line in result.stdout.decode("utf-8").splitlines():
         print(line)
 
@@ -180,13 +185,15 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
+    # Load input graph and build adjancency set
     verticesNum, rawEdges = load_graph(args.input)
-
     adj = build_adjacency(verticesNum, rawEdges, args.directed)
+
+    # Build the Hamiltonian path CNF formula
     cnf = build_CNF(verticesNum, adj)
     vars_num = verticesNum * verticesNum
 
+    # Solve the CNF formula and print the result
     result = call_solver(cnf, vars_num, args.output, args.solver, args.verb)
-
     print_result(result, verticesNum)
 
