@@ -35,3 +35,14 @@ Let $E' \subseteq V \times V$ denote the set of allowed directed transitions bet
 
   $$\bigwedge_{p=0}^{n-1} \bigvee_{v=0}^{n-1} x_{p,v}$$
 
+- **No two vertices occupy the same position at the same time (at-most-one)**
+
+  $$\bigwedge_{p=0}^{n-1} \bigwedge_{0 \le u < v < n} (\neg x_{p,u} \vee \neg x_{p,v})$$
+
+- **Each vertex is visited at least once**
+
+  $$\bigwedge_{v=0}^{n-1} \bigvee_{p=0}^{n-1} x_{p,v}$$
+
+- **Each vertex is visited at least once**
+
+  $$\bigwedge_{v=0}^{n-1} \bigvee_{p=0}^{n-1} x_{p,v}$$
