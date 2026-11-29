@@ -72,12 +72,21 @@ Example commands:
 
 ```bash
 # Solve the default instance as an undirected graph
-python3 hamilthonPath.py
+python3 HamiltonianPath.py
 
 # Solve a specific instance without solver statistics
-python3 hamilthonPath.py -i Instances/input1.in -v 0
+python3 HamiltonianPath.py -i Instances/input1.in -v 0
 
 # Solve an instance as a directed graph
-python3 hamilthonPath.py -i Instances/input3.in -d
+python3 HamiltonianPath.py -i Instances/input3.in -d
 ```
 
+## Example instances
+
+Sample graph instances are located in the `Instances/` directory:
+
+- `Instances/input1.in`: A small satisfiable graph instance.
+- `Instances/input2.in`: The Petersen graph (10 vertices, 15 edges).
+- `Instances/input3.in`: Default satisfiable graph instance.
+- `Instances/input4.in`: An unsatisfiable (UNSAT) graph instance — the star graph (4 vertices, 3 edges).
+- `Instances/input5.in`: A 3-vertex, 2-edge graph that is satisfiable as an undirected graph and unsatisfiable (UNSAT) when treated as a directed graph (`-d`).
