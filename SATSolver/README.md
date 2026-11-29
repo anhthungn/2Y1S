@@ -17,3 +17,9 @@ e 4 5
 e 2 4
 e 1 5
 ```
+
+## Encoding
+
+The problem is encoded using $n^2$ propositional variables $x_{p,v}$ for $p \in \{0, \dots, n-1\}$ and $v \in \{0, \dots, n-1\}$, representing that vertex $v$ is visited at position $p$ in the path (using 0-based internal indexing). Each pair $(p, v)$ is mapped to a unique DIMACS variable ID in $\{1, \dots, n^2\}$ via:
+
+$$\text{var}(p, v) = p \cdot n + v + 1$$
