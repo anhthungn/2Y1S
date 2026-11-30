@@ -34,6 +34,7 @@ def build_adjacency(verticesNum, edges, isDirected):
     for u, v in edges:
         if u == v:  # Ignore self-loops
             continue
+        # Converts 1-based indexing to 0-based indexing
         adj.add((u - 1, v - 1))
         if not isDirected:
             adj.add((v - 1, u - 1))
@@ -45,6 +46,7 @@ def var(pos, vertex, n):
     return pos * n + vertex + 1
 
 def encode(variables, clauses):
+    """Appends CNF clauses to ensure exactly one variable in variables is true"""
     clauses.append(list(variables)) # At least one
     
     k = len(variables)
@@ -112,7 +114,7 @@ def parse_solution(result, verticesNum):
     for pos in range(verticesNum):
         for v in range(verticesNum):
             if model[var(pos, v, verticesNum) - 1] > 0:
-                path.append(v + 1)
+                path.append(v + 1) # Convert back to 1-based indexing
                 break
 
     return path
